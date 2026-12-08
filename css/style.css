@@ -69,8 +69,8 @@ dialog h3{color:#fff;padding:.6rem 1rem;margin:0}
 dialog.ficha{background:transparent;width:auto;max-width:94vw}
 dialog.ficha img{display:block;max-width:94vw;max-height:88vh;border-radius:12px}
 
-.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:2rem 0}
-.cifra{background:#fff;border-radius:18px;padding:1.2rem;border-top:6px solid var(--sol)}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:2rem auto}
+.cifra{background:#fff;border-radius:18px;padding:1.2rem;border-top:6px solid var(--sol);text-align:center}
 .cifras.oscuras .cifra{background:rgba(255,255,255,.08)}
 .cifra b{font:800 2.2rem "Baloo 2";color:var(--mar);display:block;line-height:1}
 .cifras.oscuras .cifra b{color:var(--sol)}
