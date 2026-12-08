@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Los Guerreros del Mediterráneo · Defensores de la posidonia de Menorca</title>
+  <meta name="description" content="Muñecos hechos con bolas de posidonia de las playas de Menorca que cobran vida para defender el mar. Un proyecto de Lucas Bianchi.">
+  <meta property="og:title" content="Los Guerreros del Mediterráneo">
+  <meta property="og:description" content="Nacieron de la posidonia que el mar deja en las playas de Menorca. Ahora la defienden.">
+  <meta property="og:image" content="img/hero.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <nav>
+    <a class="logo" href="#">🌊 Guerreros del Mediterráneo</a>
+    <div class="links"><a href="#videos">Vídeos</a><a href="#tribu">El equipo</a><a href="#posidonia">¿Posidonia?</a><a href="#barcos">Barcos</a><a href="#lucas">El artista</a></div>
+  </nav>
+  <div class="hero-text">
+    <p class="kicker">Defensores de la posidonia · Menorca</p>
+    <h1>Los Guerreros<br>del Mediterráneo</h1>
+    <p>Nacieron de las bolas de posidonia que el mar deja en las playas de Menorca.<br>Ahora han vuelto para defender su casa.</p>
+    <button id="ver-ultimo" class="btn">▶ Ver el último vídeo</button>
+  </div>
+  <svg class="ola" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,64 C240,120 480,0 720,48 C960,96 1200,16 1440,56 L1440,120 L0,120 Z"/></svg>
+</header>
+
+<main>
+  <section id="videos" class="seccion">
+    <h2>Las aventuras <span class="badge" id="num-videos">0</span></h2>
+    <p class="intro">Cada vídeo es una nueva misión del equipo. ¡Iremos subiendo más!</p>
+    <div id="galeria" class="galeria"></div>
+  </section>
+
+  <section id="tribu" class="seccion arena">
+    <h2>Conoce al equipo</h2>
+    <p class="intro">Cada guerrero tiene su carácter y su misión. Lucas los ha construido a mano, uno a uno, con lo que el mar deja en la orilla: bolas de posidonia, conchas, caracolas, esponjas, piedras y piñas.</p>
+    <div id="personajes" class="personajes"></div>
+  </section>
+
+  <section id="posidonia" class="seccion mar">
+    <h2>¿Qué es la posidonia?</h2>
+    <p class="intro">No es un alga: es una <strong>planta</strong> con raíces, hojas, flores y hasta frutos, que solo vive en el Mediterráneo.</p>
+    <div class="datos">
+      <div class="dato"><span>🫧</span><h3>Da oxígeno</h3><p>Sus praderas bajo el mar producen muchísimo oxígeno. Son como los bosques del Mediterráneo.</p></div>
+      <div class="dato"><span>💧</span><h3>Agua cristalina</h3><p>Atrapa la arena y la suciedad. Gracias a ella el agua de Menorca es tan transparente.</p></div>
+      <div class="dato"><span>🏖️</span><h3>Protege las playas</h3><p>Las hojas que llegan a la orilla frenan las olas y evitan que la arena se la lleve el mar.</p></div>
+      <div class="dato"><span>🐟</span><h3>Casa de peces</h3><p>Cientos de especies viven, comen y crecen escondidas entre sus hojas.</p></div>
+      <div class="dato"><span>🐢</span><h3>Crece muy despacio</h3><p>Apenas unos centímetros al año. Una pradera puede tener miles de años.</p></div>
+      <div class="dato"><span>🟤</span><h3>Las bolas</h3><p>Las fibras de las hojas viejas se enrollan con el vaivén de las olas y forman las bolitas que ves en la playa. ¡De ellas nacen nuestros guerreros!</p></div>
+    </div>
+  </section>
+
+  <section class="seccion ninos">
+    <h2>Tú también puedes ser un guerrero 💪</h2>
+    <ul class="misiones">
+      <li><strong>Misión 1:</strong> deja la posidonia en la playa. No es suciedad: protege la arena.</li>
+      <li><strong>Misión 2:</strong> no tires nada al mar. Ni plásticos, ni colillas.</li>
+      <li><strong>Misión 3:</strong> si vas en barca, pide que echen el ancla en la arena, nunca en la pradera.</li>
+      <li><strong>Misión 4:</strong> cuéntaselo a tus amigos. ¡Cuantos más guerreros, mejor!</li>
+    </ul>
+  </section>
+
+  <section id="barcos" class="seccion oscuro">
+    <h2>⚓ Un mensaje para los barcos</h2>
+    <p class="intro">Un ancla y su cadena arrancan en minutos lo que el mar tardó siglos en construir. En Baleares, <strong>fondear sobre posidonia está prohibido</strong>.</p>
+    <div class="datos">
+      <div class="dato"><span>🟡</span><h3>Fondea en arena</h3><p>Busca las manchas claras de arena. Si ves verde oscuro debajo, es pradera: sigue buscando.</p></div>
+      <div class="dato"><span>📱</span><h3>Usa un mapa</h3><p>Hay apps y cartas con las praderas marcadas para saber dónde fondear sin dañar nada.</p></div>
+      <div class="dato"><span>🔵</span><h3>Usa las boyas</h3><p>Donde haya campos de boyas ecológicas, amárrate a ellas.</p></div>
+      <div class="dato"><span>👀</span><h3>Vigila la cadena</h3><p>Al levar ancla, recoge despacio y en vertical para no arrastrar el fondo.</p></div>
+    </div>
+  </section>
+
+  <section id="lucas" class="seccion arena">
+    <div class="artista">
+      <img src="img/fondo-mar.jpg" alt="Guerreros bajo el agua">
+      <div>
+        <h2>El artista</h2>
+        <p><strong>Lucas Bianchi</strong> pasea por las playas de Menorca y recoge lo que el mar deja en la orilla. Con bolas de posidonia, conchas, ramitas y restos de la playa construye a mano a los guerreros.</p>
+        <p>Después les da vida con animación, y cada uno con su propia personalidad, para contar historias que ayuden a proteger la posidonia.</p>
+        <p class="nota">[Texto provisional: pendiente de que Lucas cuente su historia con sus palabras.]</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Los Guerreros del Mediterráneo · Un proyecto de Lucas Bianchi · Menorca</p>
+  <p class="small">Vídeos animados a partir de los muñecos originales del artista.</p>
+</footer>
+
+<dialog id="ficha" class="ficha"><button class="cerrar" aria-label="Cerrar">✕</button><img alt=""></dialog>
+
+<dialog id="visor">
+  <button class="cerrar" aria-label="Cerrar">✕</button>
+  <video controls playsinline></video>
+  <h3></h3>
+</dialog>
+
+<script src="js/contenido.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+:root{--mar:#0b5d7a;--mar2:#0e7c9c;--profundo:#08303f;--arena:#f6ecd9;--posi:#5a6b2f;--sol:#f4a63a;--texto:#22313a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--texto);background:#fff;line-height:1.6}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.1;margin:.2em 0}
+a{color:inherit}
+.hero{position:relative;min-height:92vh;color:#fff;background:linear-gradient(180deg,rgba(8,48,63,.35),rgba(8,48,63,.75)),url(../img/hero.jpg) center/cover;display:flex;flex-direction:column}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;flex-wrap:wrap;gap:.5rem}
+.logo{font-family:"Baloo 2";font-weight:800;font-size:1.2rem;text-decoration:none}
+.links a{margin-left:1.2rem;text-decoration:none;font-weight:700;opacity:.9}
+.links a:hover{opacity:1;text-decoration:underline}
+.hero-text{margin:auto 0;padding:2rem 1.5rem 6rem;max-width:760px}
+.kicker{text-transform:uppercase;letter-spacing:.2em;font-weight:700;color:var(--sol);margin:0}
+.hero h1{font-size:clamp(2.6rem,8vw,5.2rem);text-shadow:0 4px 20px rgba(0,0,0,.4)}
+.hero p{font-size:1.15rem}
+.btn{background:var(--sol);color:var(--profundo);border:0;border-radius:999px;padding:.9rem 1.6rem;font:800 1.1rem "Baloo 2";cursor:pointer;box-shadow:0 6px 0 #c47c1c;transition:transform .1s}
+.btn:hover{transform:translateY(-2px)}
+.ola{position:absolute;bottom:-1px;left:0;width:100%;height:80px;fill:#fff}
+.seccion{padding:4rem 1.5rem;max-width:1150px;margin:0 auto}
+.seccion h2{font-size:clamp(2rem,5vw,2.8rem);color:var(--mar)}
+.intro{font-size:1.15rem;max-width:720px}
+.arena,.mar,.oscuro,.ninos{max-width:none}
+.arena>*,.mar>*,.oscuro>*,.ninos>*{max-width:1150px;margin-left:auto;margin-right:auto}
+.arena{background:var(--arena)}
+.mar{background:linear-gradient(180deg,#e3f4f8,#c7e8f0)}
+.oscuro{background:var(--profundo);color:#e8f4f7}.oscuro h2{color:var(--sol)}
+.ninos{background:var(--posi);color:#fff}.ninos h2{color:#fff}
+.badge{background:var(--sol);color:var(--profundo);border-radius:999px;font-size:1rem;padding:.1em .6em;vertical-align:middle}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;margin-top:2rem}
+.video-card{all:unset;cursor:pointer;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(8,48,63,.15);transition:transform .2s}
+.video-card:hover{transform:translateY(-4px) rotate(-.5deg)}
+.thumb{aspect-ratio:16/9;background:#0b5d7a center/cover;display:grid;place-items:center}
+.play{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--mar);display:grid;place-items:center;font-size:1.6rem;padding-left:4px}
+.video-card .info{padding:1rem 1.2rem 1.3rem}
+.video-card h3{color:var(--mar);font-size:1.35rem}
+.video-card p{margin:.3rem 0;font-size:.95rem}
+.video-card small{color:var(--posi);font-weight:700}
+.personajes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:2rem}
+.pj{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.08);display:flex;flex-direction:column}
+.pj img{width:100%;height:300px;object-fit:cover;object-position:top}
+.pj div{padding:1rem 1.3rem 1.4rem}
+.rol{text-transform:uppercase;font-size:.75rem;letter-spacing:.15em;font-weight:700;color:var(--sol)}
+.pj h3{font-size:1.6rem;color:var(--mar)}
+.pj blockquote{margin:.6rem 0 0;font-style:italic;color:var(--posi);font-weight:700}
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin-top:2rem}
+.dato{background:rgba(255,255,255,.75);border-radius:18px;padding:1.3rem}
+.oscuro .dato{background:rgba(255,255,255,.07)}
+.dato span{font-size:2rem}
+.dato h3{font-size:1.3rem}
+.dato p{margin:.2rem 0 0}
+.misiones{list-style:none;padding:0;display:grid;gap:.8rem;font-size:1.15rem}
+.misiones li{background:rgba(255,255,255,.15);border-radius:14px;padding:.9rem 1.2rem}
+.artista{display:grid;grid-template-columns:1fr 1.2fr;gap:2rem;align-items:center}
+.artista img{width:100%;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.nota{color:#a06a00;font-size:.9rem}
+footer{background:var(--profundo);color:#cfe3ea;text-align:center;padding:2rem 1rem}
+footer .small{font-size:.85rem;opacity:.7}
+dialog{border:0;padding:0;border-radius:16px;background:#000;width:min(960px,94vw);overflow:visible}
+dialog::backdrop{background:rgba(4,20,28,.85)}
+dialog video{width:100%;display:block;border-radius:16px 16px 0 0}
+dialog h3{color:#fff;padding:.6rem 1rem;margin:0}
+.cerrar{position:absolute;top:-44px;right:0;background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer}
+@media(max-width:700px){.links{display:none}.artista{grid-template-columns:1fr}}
+
+.pj .mat{font-size:.9rem;color:#5b6770}
+.ver-ficha{margin-top:.8rem;background:var(--mar);color:#fff;border:0;border-radius:999px;padding:.5rem 1.1rem;font:700 .95rem Nunito;cursor:pointer}
+.ver-ficha:hover{background:var(--mar2)}
+.pj img{height:340px}
+dialog.ficha{background:transparent;width:auto;max-width:94vw}
+dialog.ficha img{display:block;max-width:94vw;max-height:88vh;border-radius:12px}
