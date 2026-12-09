@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0b5d7a">
+  <title>¿Natural o basura? · Juego de Los Guerreros del Mediterráneo</title>
+  <meta name="description" content="Pasea por una cala de Menorca con un Guerrero del Mediterráneo y decide si lo que encuentras es natural o basura.">
+  <meta property="og:title" content="¿Natural o basura? · Los Guerreros del Mediterráneo">
+  <meta property="og:description" content="Un juego para peques: pasea por la playa y ayuda a los guerreros a cuidarla.">
+  <meta property="og:image" content="../img/hero.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="juego.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ESCENARIO: una cala tipo Macarella -->
+  <div id="escena" aria-hidden="true">
+    <div class="capa cielo"><span class="sol"></span><span class="nube n1"></span><span class="nube n2"></span></div>
+    <div class="capa acantilados"></div>
+    <div class="capa mar"></div>
+    <div class="capa orilla"></div>
+    <div class="capa arena"></div>
+    <div id="objeto" class="objeto"></div>
+    <div id="heroe" class="heroe">
+      <div class="cara"><img alt=""></div>
+      <div class="piernas"><i></i><i></i></div>
+      <div class="sombra"></div>
+    </div>
+    <div id="bolsa" class="bolsa">🗑️<b>0</b></div>
+  </div>
+
+  <!-- MARCADOR -->
+  <div id="hud" hidden>
+    <button id="salir" class="redondo" aria-label="Volver al inicio">✕</button>
+    <div class="progreso"><div id="barra"></div></div>
+    <div class="estrellas">⭐ <b id="puntos">0</b></div>
+    <button id="sonido" class="redondo" aria-label="Sonido">🔊</button>
+  </div>
+
+  <!-- PANTALLA INICIO -->
+  <section id="inicio" class="pantalla">
+    <div class="tarjeta">
+      <p class="kicker">Los Guerreros del Mediterráneo</p>
+      <h1>¿Natural o basura?</h1>
+      <p>Pasea por una cala de Menorca y decide qué se queda en la playa y qué va a la bolsa.</p>
+      <h2>Elige tu guerrero</h2>
+      <div id="elegir" class="elegir"></div>
+      <button id="jugar" class="btn grande" disabled>¡A la playa! 🏖️</button>
+      <a class="volver" href="../">← Volver a la web</a>
+    </div>
+  </section>
+
+  <!-- PREGUNTA -->
+  <section id="pregunta" class="panel" hidden>
+    <p class="encontrado">Has encontrado…</p>
+    <h2 id="nombre-objeto"></h2>
+    <div class="botones">
+      <button class="btn opcion natural" data-r="natural"><span>🌿</span>Natural<small>se queda en la playa</small></button>
+      <button class="btn opcion basura" data-r="basura"><span>🗑️</span>Basura<small>¡a la bolsa!</small></button>
+    </div>
+  </section>
+
+  <!-- RESPUESTA -->
+  <section id="respuesta" class="panel" hidden>
+    <div class="bocadillo">
+      <img id="mini" alt="">
+      <div>
+        <h2 id="veredicto"></h2>
+        <p id="dato"></p>
+      </div>
+    </div>
+    <button id="seguir" class="btn grande">¡Seguir! ▶</button>
+  </section>
+
+  <!-- FINAL -->
+  <section id="final" class="pantalla" hidden>
+    <div class="tarjeta">
+      <div id="final-foto" class="final-foto"></div>
+      <h1 id="final-titulo"></h1>
+      <p id="final-texto"></p>
+      <div id="final-estrellas" class="final-estrellas"></div>
+      <p class="resumen"><span id="final-bolsa"></span></p>
+      <p class="consejo">Recuerda: la posidonia, las conchas y las piedras <strong>se quedan</strong> en la playa. La basura, <strong>siempre a la papelera</strong>.</p>
+      <button id="otra" class="btn grande">Jugar otra vez 🔁</button>
+      <button id="cambiar" class="btn suave">Cambiar de guerrero</button>
+      <a class="volver" href="../">← Volver a la web</a>
+    </div>
+  </section>
+
+</div>
+<script src="../js/contenido.js"></script>
+<script src="juego.js"></script>
+</body>
+</html>
