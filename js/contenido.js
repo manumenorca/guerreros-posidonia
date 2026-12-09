@@ -8,6 +8,14 @@
 
 window.VIDEOS = [
   {
+    archivo: "videos/guerreros-02.mp4",
+    portada: "videos/guerreros-02.jpg",
+    titulo: "El rescate de la tortuga",   // PROVISIONAL
+    descripcion: "El Guardián de las Alturas ve una tortuga atrapada en una red. Todo el equipo se lanza al agua para liberarla y devolverla a la pradera.", // PROVISIONAL
+    personajes: ["guardian", "abuelo", "rastaman", "pina", "pulpo"],
+    fecha: "2026-12"
+  },
+  {
     archivo: "videos/guerreros-01.mp4",
     portada: "videos/guerreros-01.jpg",
     titulo: "Los guardianes de la pradera",   // PROVISIONAL
