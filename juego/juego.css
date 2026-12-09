@@ -1,0 +1,122 @@
+:root{--mar:#0b5d7a;--profundo:#08303f;--arena:#f3e2bd;--posi:#5a6b2f;--sol:#f4a63a;--verde:#3f8f3a;--rojo:#d9534f;--texto:#22313a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#08303f;overscroll-behavior:none}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--texto);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+h1,h2{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:.2em 0}
+button{font:inherit;cursor:pointer}
+[hidden]{display:none!important}
+
+#app{position:relative;width:100%;max-width:520px;height:100vh;height:100dvh;margin:0 auto;overflow:hidden;overflow:clip;background:#bfe7f5}
+
+/* ---------- Escenario ---------- */
+#escena{position:absolute;inset:0;overflow:hidden;overflow:clip}
+.capa{position:absolute;left:0;right:0;background-repeat:repeat-x}
+.cielo{top:0;height:42%;background:linear-gradient(#7fd0f0,#cdeffa)}
+.sol{position:absolute;left:30%;top:14%;width:56px;height:56px;border-radius:50%;background:#ffe27a;box-shadow:0 0 0 10px rgba(255,226,122,.35),0 0 40px #ffe27a}
+.nube{position:absolute;height:22px;border-radius:20px;background:#fff;opacity:.9;animation:nube 40s linear infinite}
+.nube::before{content:"";position:absolute;left:18%;top:-12px;width:40%;height:28px;border-radius:50%;background:#fff}
+.n1{top:9%;width:90px;left:-100px}
+.n2{top:20%;width:60px;left:-100px;animation-duration:55s;animation-delay:-25s}
+@keyframes nube{to{transform:translateX(700px)}}
+.acantilados{top:15%;height:24%;background-size:auto 100%;background-position:0 100%}
+.mar{top:37%;height:17%;background:linear-gradient(#2fb7c9,#55d6d2 60%,#9ce8dc)}
+.mar::after{content:"";position:absolute;inset:0;background:var(--olas) repeat-x 0 30%/220px 100%;opacity:.7;animation:olas 6s linear infinite}
+@keyframes olas{to{background-position-x:-220px}}
+.orilla{top:52.5%;height:4%;background-size:auto 100%}
+.arena{top:55.5%;bottom:0;background-color:var(--arena);background-size:240px 240px}
+
+/* ---------- Personaje ---------- */
+.heroe{position:absolute;left:8%;bottom:31%;width:128px;display:flex;flex-direction:column;align-items:center;z-index:3}
+.heroe .cara{width:118px;height:118px;border-radius:50%;overflow:hidden;border:6px solid #7a5a32;background:#7a5a32;box-shadow:0 6px 0 #5b4223;position:relative;z-index:2}
+.heroe .cara img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.piernas{display:flex;gap:22px;margin-top:-6px}
+.piernas i{width:16px;height:30px;border-radius:8px;background:#8a6a3d;border-bottom:7px solid #5b4223;transform-origin:top center}
+.sombra{width:90px;height:14px;border-radius:50%;background:rgba(80,60,20,.25);margin-top:-4px}
+.heroe.andando .cara{animation:bote .36s ease-in-out infinite alternate}
+.heroe.andando .piernas i:first-child{animation:paso .36s ease-in-out infinite alternate}
+.heroe.andando .piernas i:last-child{animation:paso .36s ease-in-out infinite alternate-reverse}
+@keyframes bote{to{transform:translateY(-7px) rotate(2deg)}}
+@keyframes paso{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+.heroe.feliz .cara{animation:salto .5s ease 2}
+.heroe.pensando .cara{animation:duda .6s ease 2}
+@keyframes salto{50%{transform:translateY(-26px)}}
+@keyframes duda{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+
+/* ---------- Objeto encontrado ---------- */
+.objeto{position:absolute;bottom:33%;left:0;width:96px;height:96px;z-index:2;will-change:transform;display:none}
+.objeto svg{width:100%;height:100%;filter:drop-shadow(0 5px 0 rgba(80,60,20,.25))}
+.objeto.visible{display:block}
+.objeto.brilla svg{animation:brillo 1s ease-in-out infinite alternate}
+@keyframes brillo{to{transform:scale(1.1) rotate(-4deg)}}
+.objeto.a-la-bolsa{transition:transform .7s cubic-bezier(.5,-.4,.7,1),opacity .7s;opacity:0}
+.bolsa{position:absolute;right:14px;top:70px;font-size:2.2rem;z-index:4;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}
+.bolsa b{position:absolute;right:-6px;bottom:-4px;font:800 .95rem Nunito;background:var(--rojo);color:#fff;border-radius:99px;min-width:24px;padding:0 6px;text-align:center}
+.bolsa.pop{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.35)}}
+
+/* ---------- Marcador ---------- */
+#hud{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:12px 12px 0;padding-top:max(12px,env(safe-area-inset-top));z-index:6}
+.redondo{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);font-size:1.2rem;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.progreso{flex:1;height:14px;border-radius:99px;background:rgba(255,255,255,.6);overflow:hidden}
+#barra{height:100%;width:0;background:linear-gradient(90deg,#55d6d2,#2fb7c9);border-radius:99px;transition:width .4s}
+.estrellas{background:rgba(255,255,255,.85);border-radius:99px;padding:6px 12px;font:800 1.15rem "Baloo 2";box-shadow:0 3px 0 rgba(0,0,0,.15)}
+
+/* ---------- Botones ---------- */
+.btn{border:0;border-radius:22px;padding:.8rem 1.3rem;font:800 1.2rem "Baloo 2";background:var(--sol);color:var(--profundo);box-shadow:0 6px 0 #c47c1c;transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c47c1c}
+.btn:disabled{opacity:.45}
+.btn.grande{width:100%;font-size:1.45rem;padding:.9rem}
+.btn.suave{width:100%;background:#e7f4f7;color:var(--mar);box-shadow:0 5px 0 #b9d9e2;margin-top:12px;font-size:1.1rem}
+
+/* ---------- Pantallas ---------- */
+.pantalla{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,48,63,.35);overflow-y:auto;overflow-x:hidden}
+.tarjeta{background:#fffaf0;border-radius:28px;padding:20px 18px 18px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);margin:auto}
+.tarjeta h1{color:var(--mar);font-size:2.3rem}
+.tarjeta h2{color:var(--posi);font-size:1.35rem;margin-top:.6em}
+.tarjeta p{margin:.3em 0;font-size:1.05rem}
+.kicker{text-transform:uppercase;letter-spacing:.14em;font-weight:800;color:var(--sol);font-size:.78rem!important}
+.elegir{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 16px}
+.elegir button{border:4px solid transparent;border-radius:20px;background:#fff;padding:6px 4px 4px;box-shadow:0 4px 0 #e3d6bd;transition:transform .1s}
+.elegir button img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 12%;border-radius:50%;display:block}
+.elegir button span{display:block;font:800 .95rem "Baloo 2";color:var(--mar);margin-top:3px}
+.elegir button.sel{border-color:var(--sol);transform:scale(1.06);background:#fff3dc}
+.volver{display:inline-block;margin-top:14px;color:var(--mar);font-weight:800}
+
+/* ---------- Paneles de abajo ---------- */
+.panel{position:absolute;left:0;right:0;bottom:0;z-index:7;background:#fffaf0;border-radius:28px 28px 0 0;padding:16px 16px max(18px,env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.2);animation:sube .3s ease-out}
+@keyframes sube{from{transform:translateY(100%)}}
+.encontrado{margin:0;text-align:center;font-weight:800;color:var(--posi)}
+#nombre-objeto{text-align:center;color:var(--mar);font-size:2rem;margin:0 0 12px}
+.botones{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opcion{display:flex;flex-direction:column;align-items:center;padding:.7rem .4rem;font-size:1.5rem;color:#fff}
+.opcion span{font-size:2.3rem;line-height:1}
+.opcion small{font:700 .85rem Nunito;opacity:.95}
+.natural{background:var(--verde);box-shadow:0 6px 0 #2a6427}
+.natural:active{box-shadow:0 2px 0 #2a6427}
+.basura{background:#2f7fb5;box-shadow:0 6px 0 #1f5a82}
+.basura:active{box-shadow:0 2px 0 #1f5a82}
+.bocadillo{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.bocadillo img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:4px solid #7a5a32;flex:none}
+#veredicto{font-size:1.6rem;margin:0}
+#veredicto.bien{color:var(--verde)}
+#veredicto.mal{color:#c77a12}
+#dato{margin:.2em 0 0;font-size:1.08rem;line-height:1.4}
+
+/* ---------- Final ---------- */
+.final-foto img{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:6px solid #7a5a32;animation:salto 1s ease infinite}
+.final-estrellas{font-size:min(1.45rem,6vw);letter-spacing:0;margin:6px 0;white-space:nowrap}
+.final-estrellas .apagada{filter:grayscale(1);opacity:.3}
+.resumen{font-weight:800;color:var(--posi)}
+.consejo{background:#e7f4f7;border-radius:16px;padding:10px 12px;font-size:.98rem!important;margin:12px 0 14px!important}
+
+/* Escritorio: que parezca un móvil */
+@media (min-width:600px){
+  body{display:flex;align-items:center}
+  #app{height:min(100vh,900px);border-radius:30px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+}
+@media (max-height:640px){
+  .heroe .cara{width:96px;height:96px}
+  .heroe{bottom:38%}
+  .objeto{width:80px;height:80px;bottom:40%}
+  .tarjeta h1{font-size:1.9rem}
+}

@@ -82,3 +82,7 @@ dialog.ficha img{display:block;max-width:94vw;max-height:88vh;border-radius:12px
 .enlaces li{background:var(--arena);border-radius:12px;padding:.8rem 1.1rem}
 .enlaces a{font-weight:700;color:var(--mar)}
 .enlaces span{display:block;font-size:.85rem;color:#5b6770}
+
+.juego-cta{margin-top:1.8rem;background:rgba(255,255,255,.15);border-radius:18px;padding:1.2rem 1.3rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+.juego-cta p{margin:0;flex:1 1 280px;font-size:1.1rem}
+.juego-cta .btn{text-decoration:none;display:inline-block}
